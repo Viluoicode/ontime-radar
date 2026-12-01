@@ -41,9 +41,9 @@ chỉ đọc (Athena trên event lake, CloudWatch metric / alarm history, log Re
 
 | Chỉ số | Kết quả |
 | --- | --- |
-| Test tự động | **237 test** (không cần AWS / Docker), chạy ở mỗi push; có mutation test cho các vùng dễ mất dữ liệu |
+| Test tự động | **242 test** (không cần AWS / Docker), chạy ở mỗi push; có mutation test cho các vùng dễ mất dữ liệu |
 | Deploy | GitHub Actions + OIDC (không access key), **có bước duyệt**; chạy từ 20/11/2026 |
-| Quyết định & giới hạn | 4 [ADR](docs/adr/README.md); [giới hạn đã biết](#7b-giới-hạn-đã-biết) ghi rõ (R1–R2, D1–D3, S1–S6) |
+| Quyết định & giới hạn | 4 [ADR](docs/adr/README.md); [giới hạn đã biết](#7b-giới-hạn-đã-biết) ghi rõ (R1–R2, D1–D3, S1–S7) |
 
 **Chi phí** – ⏳ *chờ số Cost Explorer* (ước tính 3–5 USD/tháng). Sẽ ghi: chi phí thật / tháng và
 **chi phí / 1.000 request API** (16–24/11: 90.928 request).
@@ -138,7 +138,7 @@ Dashboard web (S3 + CloudFront, đăng nhập Cognito). Email trên ảnh đã �
 ```powershell
 cd shipment-sla-service
 dotnet build
-dotnet test        # 237 test: Core (state machine, adapter, chaos…) + Service (DynamoDB/SQS/S3/Athena giả)
+dotnet test        # 242 test: Core (state machine, adapter, chaos…) + Service (DynamoDB/SQS/S3/Athena giả)
 ```
 
 Test ưu tiên 3 chỗ dễ mất / sai dữ liệu nhất, đều đã thử **cố ý làm hỏng code** để chắc test bắt được (mutation test):
@@ -524,7 +524,7 @@ Test: `Known_gap_equal_timestamps_make_the_result_depend_on_arrival_order` (R1) 
 Không trích tỉ lệ trễ trên dashboard như "tỉ lệ trễ của Olist": Replayer phát theo ngày đặt hàng (2016 → 2018), đơn
 giai đoạn đầu trễ ít; toàn dataset là 6,77 % (theo ngày giờ Brazil).
 
-### Bảo mật & hạ tầng (review 20/11/2026 – còn mở)
+### Bảo mật & hạ tầng (review 20/11 và rà bảo trì 01/12/2026)
 
 Đã sửa sau review: throttling API, permissions boundary, kiểm tra mã vận đơn, payload sai kiểu trả 400 (không phải 500);
 **S3, S4 (24/11/2026)** – xem cột "Trạng thái". Các mục còn lại **chưa** sửa – chấp nhận cho môi trường lab, cần làm
@@ -538,6 +538,7 @@ trước khi dùng thật:
 | **S4** | **Không có lifecycle cho `athena-results/`** | Kết quả truy vấn tích luỹ mãi trong S3 (nhỏ nhưng tăng dần) | Rule lifecycle xoá sau vài ngày | ✅ **Đã sửa 24/11**: lifecycle xoá `athena-results/` sau 7 ngày (kết quả chỉ được dùng lại 15 phút); `events/`, `dataset/` không bị đụng |
 | **S5** | **`localhost` nằm trong CORS và callback đăng nhập của môi trường thật** (tham số `LocalDevOrigin`) | Một trang chạy trên `localhost` của máy bất kỳ được phép gọi API / nhận mã đăng nhập (vẫn cần người dùng đăng nhập) | Stack riêng cho dev, hoặc để trống tham số ở prod | **Chấp nhận có lý do** (24/11): chỉ 1 stack, website chạy ở máy cần cho sửa giao diện / quay video; vẫn phải đăng nhập Cognito (code + PKCE). Bỏ khi dọn hạ tầng sau khi chấm |
 | **S6** | **Bật `USER_PASSWORD_AUTH`** cho app client (dùng bởi `tools/get-token.ps1`) | Mật khẩu được gửi lên Cognito (trong TLS) – với SRP mật khẩu không bao giờ rời máy; flow này cũng mở cho chính client của website dù website không cần | Script dùng SRP, hoặc client riêng cho script, tắt flow này ở client của website | Mở |
+| **S7** | **AWS SDK for .NET v3 đã hết hỗ trợ từ 01/06/2026** ([thông báo của AWS](https://aws.amazon.com/blogs/developer/aws-sdk-for-net-v3-end-of-support-announcement/)) | Code vẫn chạy, nhưng không còn bản vá bảo mật. Rà 01/12/2026: `dotnet list package --vulnerable` = 0 lỗ hổng đã công bố | Lên v4 trên nhánh riêng (kiểm các chỗ collection rỗng / kiểu nullable), chạy lại test và chaos test trên AWS rồi mới deploy | Mở – làm sau 16/12/2026 |
 
 Lưu ý: dữ liệu chaos test (`tools/chaos.ps1`, mã vận đơn `DEMOCX…`) được ghi vào bảng thật và ở lại mãi (bảng không
 có TTL); báo cáo SLA đã loại mã `DEMO…`, nhưng metric `Deliveries` của CloudWatch vẫn cộng thêm đơn giao của lượt chaos.

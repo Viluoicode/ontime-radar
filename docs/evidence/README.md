@@ -49,6 +49,13 @@ Tạo nhanh các file `.txt`:
 | ☐ | `32-alarm-email.png` | Cảnh báo tới email thật | Email "ALARM: … LateDeliveryAlarm …" (che địa chỉ email) |
 | ☐ | `33-sqs-fifo.png` | Hàng đợi FIFO + DLQ | Console → SQS |
 
+### Chaos test (dữ liệu giả lập 100 %)
+| ✓ | File | Chứng minh | Cách tạo |
+| --- | --- | --- | --- |
+| ☐ | `chaos-<ngày_giờ>.md` + `…-ground-truth.json` | Webhook trùng / sai thứ tự / muộn / hỏng: 0 sai lệch so với đáp án | `.\tools\chaos.ps1` tự ghi |
+| ☐ | `chaos-<ngày_giờ>-duplicate-log.png` | 50/50 bản trùng gửi lại sau > 5 phút bị DynamoDB chặn | CloudWatch Logs của Processor, lọc `Duplicate` (log giữ 30 ngày) |
+| ☐ | `chaos-<ngày_giờ>-out-of-order.png` | Sự kiện đến muộn thành `Stale`, trạng thái không đi lùi | `aws dynamodb query` 1 đơn, xếp theo `processedAt` |
+
 ### 4x – Phân tích dữ liệu
 | ✓ | File | Chứng minh | Cách chụp |
 | --- | --- | --- | --- |
@@ -64,4 +71,4 @@ Tạo nhanh các file `.txt`:
 ### 6x – CI/CD
 | ✓ | File | Chứng minh | Cách chụp |
 | --- | --- | --- | --- |
-| ☐ | `60-github-actions.png` | Build + 67 test + kiểm tra template tự động | GitHub → repo → tab **Actions** |
+| ☐ | `60-github-actions.png` | Build + 242 test + kiểm tra template tự động | GitHub → repo → tab **Actions** |
