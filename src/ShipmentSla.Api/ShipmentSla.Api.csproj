@@ -9,9 +9,9 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="1.10.0" />
-    <PackageReference Include="AWSSDK.SQS" Version="3.7.502.57" />
-    <PackageReference Include="AWSSDK.Athena" Version="3.7.503.20" />
+    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="2.2.1" />
+    <PackageReference Include="AWSSDK.SQS" Version="4.1.0.3" />
+    <PackageReference Include="AWSSDK.Athena" Version="4.1.1.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ShipmentSla.Core\ShipmentSla.Core.csproj" />
