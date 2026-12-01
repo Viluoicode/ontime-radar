@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Pinned to SDK v3.7 line: v4 changed many value types to nullable. -->
-    <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.*" />
+    <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.513.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ShipmentSla.Core\ShipmentSla.Core.csproj" />

@@ -9,11 +9,11 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Amazon.Lambda.Core" Version="2.*" />
-    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.*" />
-    <PackageReference Include="Amazon.Lambda.SQSEvents" Version="2.*" />
-    <PackageReference Include="AWSSDK.S3" Version="3.7.*" />
-    <PackageReference Include="AWSSDK.CloudWatch" Version="3.7.*" />
+    <PackageReference Include="Amazon.Lambda.Core" Version="2.8.1" />
+    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.4.5" />
+    <PackageReference Include="Amazon.Lambda.SQSEvents" Version="2.2.1" />
+    <PackageReference Include="AWSSDK.S3" Version="3.7.511.8" />
+    <PackageReference Include="AWSSDK.CloudWatch" Version="3.7.507.14" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ShipmentSla.Core\ShipmentSla.Core.csproj" />

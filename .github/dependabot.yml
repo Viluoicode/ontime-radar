@@ -1,6 +1,7 @@
-# Monthly PRs when a GitHub Action used in .github/workflows has a new version.
+# Monthly PRs when a GitHub Action used in .github/workflows, or a NuGet package, has a new version.
 # Review the PR (release notes, CI result) before merging – merging a PR that touches deploy.yml
 # does not deploy by itself (deploy.yml only triggers on src/, template.yaml, web/, global.json).
+# A NuGet PR does touch src/ → merging it starts a Deploy run, which still waits for approval.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -12,3 +13,16 @@ updates:
         patterns: ["*"]          # one PR for all action bumps instead of one per action
     commit-message:
       prefix: "ci"
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      nuget-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      nuget-major:               # e.g. AWS SDK v3 → v4: needs code changes, review on its own branch
+        patterns: ["*"]
+        update-types: [major]
+    commit-message:
+      prefix: "deps"
