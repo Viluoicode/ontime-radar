@@ -477,7 +477,7 @@ SQS FIFO theo vận đơn, DynamoDB single-table, serverless không VPC, deploy 
 | **State machine theo rank** | Chặn đi lùi / sau trạng thái kết thúc; sự kiện cũ đến muộn = `Stale` |
 | **Adapter mỗi hãng** | Thêm hãng mới = thêm 1 class, không sửa luồng xử lý |
 | **Partial batch failure** | Chỉ message lỗi quay lại hàng đợi; sau 5 lần → DLQ + alarm |
-| **Serverless, arm64, on-demand** | Không VPC/NAT, trả theo request; log giữ 14 ngày |
+| **Serverless, arm64, on-demand** | Không VPC/NAT, trả theo request; log giữ 30 ngày |
 | **Athena + partition projection** | Phân tích SLA trên S3, không cần crawler; lọc theo `dt` để chỉ quét phần dữ liệu cần; workgroup chặn ở 1 GB/query |
 | **Whitelist `groupBy`, `days` là số nguyên** | Không đưa chuỗi người dùng nhập vào SQL (chống SQL injection) |
 | **Cognito + JWT authorizer của API Gateway** | Token sai/hết hạn bị chặn ở cổng (401) trước khi tốn tiền chạy Lambda; không tự viết code kiểm tra chữ ký |
@@ -549,6 +549,8 @@ có TTL); báo cáo SLA đã loại mã `DEMO…`, nhưng metric `Deliveries` c�
 
 ```powershell
 # Chỉ khi đã nộp và được chấm xong:
+# Stack có termination protection (bật 01/12/2026, chống xoá nhầm) → tắt trước khi xoá
+aws cloudformation update-termination-protection --stack-name shipment-sla --no-enable-termination-protection
 aws s3 rm "s3://$bucket" --recursive
 sam delete --stack-name shipment-sla
 ```

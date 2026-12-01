@@ -181,7 +181,7 @@ Resources:
         - { AttributeName: PK, KeyType: HASH }
         - { AttributeName: SK, KeyType: RANGE }
       PointInTimeRecoverySpecification:
-        PointInTimeRecoveryEnabled: false   # turn on for production; off keeps the lab cheap
+        PointInTimeRecoveryEnabled: true   # restore to any second of the last 35 days; billed by table size (~0.06 GB)
 
   # One bucket: dataset/ (Olist chunks for the replayer) + events/ (event lake for Athena).
   DataBucket:
@@ -334,16 +334,16 @@ Resources:
             # SAM creates a separate role for the scheduler; Globals do not reach it → set explicitly.
             PermissionsBoundary: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/${AWS::StackName}-boundary"
 
-  # Keep logs 14 days instead of forever (cost control).
+  # Keep logs 30 days instead of forever (cost control; long enough to keep the evidence of a test run).
   ApiLogGroup:
     Type: AWS::Logs::LogGroup
-    Properties: { LogGroupName: !Sub "/aws/lambda/${ApiFunction}", RetentionInDays: 14 }
+    Properties: { LogGroupName: !Sub "/aws/lambda/${ApiFunction}", RetentionInDays: 30 }
   ProcessorLogGroup:
     Type: AWS::Logs::LogGroup
-    Properties: { LogGroupName: !Sub "/aws/lambda/${ProcessorFunction}", RetentionInDays: 14 }
+    Properties: { LogGroupName: !Sub "/aws/lambda/${ProcessorFunction}", RetentionInDays: 30 }
   ReplayerLogGroup:
     Type: AWS::Logs::LogGroup
-    Properties: { LogGroupName: !Sub "/aws/lambda/${ReplayerFunction}", RetentionInDays: 14 }
+    Properties: { LogGroupName: !Sub "/aws/lambda/${ReplayerFunction}", RetentionInDays: 30 }
 
   # ---------------- Analytics: Glue catalog + Athena over s3://bucket/events/ ----------------
   LakeDatabase:

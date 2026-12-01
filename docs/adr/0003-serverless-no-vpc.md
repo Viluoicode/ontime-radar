@@ -17,7 +17,7 @@
 - **Không VPC:** Lambda chạy ở mạng do AWS quản lý, gọi dịch vụ AWS qua endpoint công khai, xác thực bằng IAM role.
 - **Lưu trữ / phân tích:** DynamoDB on-demand, S3, Athena (trả theo dữ liệu quét, chặn 1 GB/truy vấn).
 - **Website:** S3 riêng, khoá kín, phía sau CloudFront (OAC); đăng nhập Cognito.
-- **Chi phí phụ được kiểm soát:** log giữ 14 ngày, throttling API 10 req/s (burst 20), Processor tối đa 2 luồng.
+- **Chi phí phụ được kiểm soát:** log giữ 30 ngày, throttling API 10 req/s (burst 20), Processor tối đa 2 luồng.
 
 Bảo vệ thay cho "cách ly mạng": IAM least privilege theo từng Lambda + **permissions boundary** (ADR-0004), API Gateway
 chặn token sai (401) trước khi Lambda chạy, secret cho webhook.
