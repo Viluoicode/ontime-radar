@@ -548,13 +548,14 @@ có TTL); báo cáo SLA đã loại mã `DEMO…`, nhưng metric `Deliveries` c�
 Ước tính với lịch 15 phút: **khoảng 3–5 USD/tháng** (DynamoDB write chiếm nhiều nhất).
 Đây là ước tính – dùng Cost Explorer để lấy số thật cho báo cáo.
 
-```powershell
-# Chỉ khi đã nộp và được chấm xong:
-# Stack có termination protection (bật 01/12/2026, chống xoá nhầm) → tắt trước khi xoá
-aws cloudformation update-termination-protection --stack-name shipment-sla --no-enable-termination-protection
-aws s3 rm "s3://$bucket" --recursive
-sam delete --stack-name shipment-sla
-```
+**Dọn dẹp:** kịch bản từng bước trong [docs/cleanup.md](docs/cleanup.md).
+
+- **A – chạy thử trên stack tạm** `shipment-sla-test` (vùng `us-east-1`, cùng `template.yaml`): **đã chạy 02/12/2026,
+  đạt** – dựng 4:57 (39 tài nguyên), lệnh xoá bị chặn khi còn termination protection, xoá xong 3:55, kiểm 16 loại tài
+  nguyên còn lại = 0, hệ thống thật vẫn chạy bình thường trước và sau.
+- **B – xoá hạ tầng thật**, chỉ sau khi chấm xong. Thứ tự quan trọng: tắt Replayer → làm trống 2 bucket → tắt
+  termination protection → xoá stack `shipment-sla` → xoá stack `github-oidc-deploy` (boundary phải xoá **sau** stack
+  app) → bucket code của SAM → environment / secret trên GitHub.
 
 ## Lộ trình
 
