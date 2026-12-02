@@ -557,21 +557,6 @@ có TTL); báo cáo SLA đã loại mã `DEMO…`, nhưng metric `Deliveries` c�
   termination protection → xoá stack `shipment-sla` → xoá stack `github-oidc-deploy` (boundary phải xoá **sau** stack
   app) → bucket code của SAM → environment / secret trên GitHub.
 
-## Lộ trình
-
-- [x] Tuần 1: webhook 3 hãng, SQS FIFO, Processor, DynamoDB, Replayer, alarm trễ + DLQ
-- [x] Tuần 2: Glue Data Catalog + Athena (`GET /sla/summary`), GitHub Actions CI
-- [x] API cho dashboard: `GET /shipments` (danh sách), `GET /sla/trend`, CORS
-- [x] Cognito: đăng nhập, 2 vai trò CSKH / Quản lý, MFA tuỳ chọn
-- [x] Website dashboard chạy ở máy (3 trang, đăng nhập Cognito, sáng/tối)
-- [x] Đưa website lên S3 + CloudFront
-- [x] Deploy AWS, chạy dữ liệu Olist thật, bật lịch 15 phút, xác nhận email cảnh báo
-- [x] Script demo `tools/demo.ps1`
-- [x] Deploy tự động bằng GitHub Actions + OIDC, có bước duyệt (chạy thành công 20/11/2026)
-- [x] Chaos test webhook lộn xộn có đáp án, trên AWS: 0 sai lệch, chống trùng 2 lớp; tìm và sửa bug F1 (23–24/11/2026)
-- [x] 4 ADR (`docs/adr/`), mục "Giới hạn đã biết" (7b)
-- [ ] Sơ đồ kiến trúc PNG, evidence, video demo
-
 ## Dữ liệu
 
 Olist Brazilian E-Commerce Public Dataset (Kaggle, CC BY-NC-SA 4.0). Thời điểm đặt hàng, lấy hàng,
