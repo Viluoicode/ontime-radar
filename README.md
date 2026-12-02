@@ -9,24 +9,24 @@ Traffic thật hằng ngày đến từ **Replayer** phát lại ~99k đơn hàn
 
 → Value, người dùng, khách hàng mục tiêu: [docs/product.md](docs/product.md)
 
-## Kết quả (số đo thật – cập nhật 24/11/2026)
+## Kết quả (số đo thật – cập nhật 02/12/2026)
 
 Hệ thống chạy liên tục trên AWS (ap-southeast-1), nhận traffic từ Replayer mỗi 15 phút. Số liệu lấy bằng truy vấn
-chỉ đọc (Athena trên event lake, CloudWatch metric / alarm history, log Replayer).
+chỉ đọc (Athena trên event lake, CloudWatch metric / alarm history, log Replayer), khoảng **16/11 → hết 01/12/2026 (UTC)**.
 
 **Vận hành thật** – dữ liệu Olist thật phát lại (hãng / mã vận đơn / mốc trung gian là giả lập, xem [7b](#7b-giới-hạn-đã-biết)):
 
 | Chỉ số | Kết quả |
 | --- | --- |
-| Thời gian chạy | **16/11 → 24/11/2026: 9/9 ngày** có dữ liệu; **798 lượt** Replayer (mỗi 15 phút) |
-| Đã xử lý | **15.660 vận đơn, 78.397 sự kiện**; 15.246 đơn đã giao |
-| Lỗi Lambda | **0 lỗi** / ~ 104 nghìn lần chạy (API 87.824 · Processor 15.035 · Replayer 799) |
-| Lỗi 5xx của API | 102, chỉ trong 2 ngày: 55 ở lượt Replayer đầu tiên (16/11), 47 ở phép thử dồn 80 request (20/11). **0 từ 21/11** |
-| Mất dữ liệu | **0**: 13 / 798 lượt có 1 webhook bị từ chối (429) cả 5 lần → Replayer **không đi tiếp**, lượt sau gửi lại; 11 webhook gửi lại đó tới sau sự kiện mới hơn → lưu lịch sử, đánh `Stale`, không làm trạng thái đi lùi |
-| Toàn vẹn | Mỗi sự kiện đúng 1 dòng trong event lake (78.397 dòng = 78.397 `eventId`); DLQ **0 message** suốt thời gian chạy |
-| Throttling | 4xx ~ 500–700 / ngày từ 20/11 ≈ đúng số lần Replayer gửi lại sau `429` (vd. 22/11: 691 so với 689) → giới hạn 10 req/s đang chặn đúng việc, không phải lỗi |
-| Cảnh báo giả | Ngưỡng cũ (số đơn trễ / giờ): **20 lần báo động** từ 16/11 tới 19/11 13:30 (giờ VN). Đổi sang **tỉ lệ trễ, 2/3 khung 15 phút** (commit 19/11 13:30): **0 lần** từ 20/11 11:31 tới nay. Giữa 2 mốc có 5 lần – chưa xác định do deploy muộn hơn commit hay do cảnh 4 của `demo.ps1` (cố ý tạo trễ) |
-| Tỉ lệ giao trễ (đơn đã phát) | 572 / 15.246 = 3,75 % – **không** phải "tỉ lệ trễ của Olist" (Replayer phát theo ngày đặt hàng; toàn dataset 6,77 %) |
+| Thời gian chạy | **16/16 ngày** có dữ liệu; **1.510 lượt** Replayer (96 lượt/ngày từ 17/11) |
+| Đã xử lý | **29.460 vận đơn, 147.872 sự kiện**; 28.839 đơn đã giao |
+| Lỗi Lambda | **0 lỗi** / ~ 190 nghìn lần chạy (API 159.415 · Processor 29.420 · Replayer 1.510) |
+| Lỗi 5xx của API | 102 / 167.999 request, chỉ trong 2 ngày: 55 ở lượt Replayer đầu tiên (16/11), 47 ở phép thử dồn 80 request (20/11) – đúng bằng 102 lần Lambda API bị giới hạn (10 Lambda / tài khoản). **0 từ 21/11** (11 ngày) |
+| Mất dữ liệu | **0**: 34 / 1.392 lượt có log (từ 17/11 12:40 – log trước đó đã hết hạn) có 1 webhook bị từ chối (429) cả 5 lần → Replayer **không đi tiếp**, lượt sau gửi lại; không lượt nào lỗi 2 lần liên tiếp. 29 webhook gửi lại tới sau sự kiện mới hơn → lưu lịch sử, đánh `Stale`, không làm trạng thái đi lùi |
+| Toàn vẹn | Mỗi sự kiện đúng 1 dòng trong event lake (147.872 dòng = 147.872 `eventId`); 0 đơn có 2 lần `Delivered` được áp dụng; DLQ **0 message** suốt thời gian chạy |
+| Throttling | 4xx ~ 500–800 / ngày từ 20/11 ≈ đúng số lần Replayer gửi lại sau `429` (vd. 30/11: 709 so với 707; 24/11 cao hơn vì có lượt chaos) → giới hạn 10 req/s đang chặn đúng việc, không phải lỗi |
+| Cảnh báo giả | Ngưỡng cũ (số đơn trễ / giờ): **20 lần báo động** từ 16/11 tới 19/11 13:30 (giờ VN). Đổi sang **tỉ lệ trễ, 2/3 khung 15 phút** (commit 19/11 13:30): **0 lần** từ 20/11 11:31 tới hết 01/12. Giữa 2 mốc có 5 lần – chưa xác định do deploy muộn hơn commit hay do cảnh 4 của `demo.ps1` (cố ý tạo trễ) |
+| Tỉ lệ giao trễ (đơn đã phát) | 1.075 / 28.839 = 3,73 % – **không** phải "tỉ lệ trễ của Olist" (Replayer phát theo ngày đặt hàng; toàn dataset 6,77 %) |
 
 **Tính đúng khi webhook lộn xộn** – chaos test, dữ liệu **giả lập** ([6b](#6b-chaos-test-webhook-lộn-xộn-có-đáp-án)):
 
@@ -43,10 +43,11 @@ chỉ đọc (Athena trên event lake, CloudWatch metric / alarm history, log Re
 | --- | --- |
 | Test tự động | **242 test** (không cần AWS / Docker), chạy ở mỗi push; có mutation test cho các vùng dễ mất dữ liệu |
 | Deploy | GitHub Actions + OIDC (không access key), **có bước duyệt**; chạy từ 20/11/2026 |
+| Dọn dẹp | Kịch bản [Clean Up](docs/cleanup.md) đã chạy thử 02/12/2026 trên stack tạm: dựng 4:57, xoá 3:55, 16/16 loại tài nguyên còn lại = 0 |
 | Quyết định & giới hạn | 4 [ADR](docs/adr/README.md); [giới hạn đã biết](#7b-giới-hạn-đã-biết) ghi rõ (R1–R2, D1–D3, S1–S7) |
 
 **Chi phí** – ⏳ *chờ số Cost Explorer* (ước tính 3–5 USD/tháng). Sẽ ghi: chi phí thật / tháng và
-**chi phí / 1.000 request API** (16–24/11: 90.928 request).
+**chi phí / 1.000 request API** (16/11–01/12: 167.999 request).
 
 ## Kiến trúc
 
