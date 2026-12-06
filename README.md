@@ -46,8 +46,10 @@ chỉ đọc (Athena trên event lake, CloudWatch metric / alarm history, log Re
 | Dọn dẹp | Kịch bản [Clean Up](docs/cleanup.md) đã chạy thử 02/12/2026 trên stack tạm: dựng 4:57, xoá 3:55, 16/16 loại tài nguyên còn lại = 0 |
 | Quyết định & giới hạn | 4 [ADR](docs/adr/README.md); [giới hạn đã biết](#7b-giới-hạn-đã-biết) ghi rõ (R1–R2, D1–D3, S1–S7) |
 
-**Chi phí** – ⏳ *chờ số Cost Explorer* (ước tính 3–5 USD/tháng). Sẽ ghi: chi phí thật / tháng và
-**chi phí / 1.000 request API** (16/11–01/12: 167.999 request).
+**Chi phí** (Cost Explorer, 16/11–05/12 = 20 ngày, chưa trừ credits): **≈ 0,84–1,73 USD** → **≈ 1,25–2,59 USD/tháng**;
+**0,004–0,008 USD / 1.000 request API** (210.224 request). Cận dưới gồm các dịch vụ chỉ OnTime dùng (DynamoDB 0,57 ·
+API Gateway 0,25 · Athena 0,02); cận trên cộng thêm toàn bộ S3 (0,89, tài khoản dùng chung với dự án khác).
+Lambda, SQS, SNS, Cognito = 0 nhờ free tier.
 
 ## Kiến trúc
 
@@ -546,8 +548,11 @@ có TTL); báo cáo SLA đã loại mã `DEMO…`, nhưng metric `Deliveries` c�
 
 ## 8. Chi phí & dọn dẹp
 
-Ước tính với lịch 15 phút: **khoảng 3–5 USD/tháng** (DynamoDB write chiếm nhiều nhất).
-Đây là ước tính – dùng Cost Explorer để lấy số thật cho báo cáo.
+Chi phí thật (Cost Explorer, 16/11–05/12/2026): **≈ 1,25–2,59 USD/tháng**, DynamoDB ghi chiếm nhiều nhất (0,57 USD/20 ngày),
+tiếp theo là API Gateway (0,25). Ước tính ban đầu là 3–5 USD/tháng; thấp hơn nhờ free tier của Lambda / SQS / SNS / Cognito.
+Tài khoản dùng chung với dự án khác nên chỉ tính các dịch vụ thuộc stack `shipment-sla`; S3 tính theo cận trên.
+Free tier của Lambda / SQS / SNS là loại miễn phí lâu dài (không hết hạn sau 12 tháng); tải hiện tại (~190 nghìn lần gọi
+Lambda / 16 ngày) vẫn dưới mức 1 triệu request miễn phí mỗi tháng.
 
 **Dọn dẹp:** kịch bản từng bước trong [docs/cleanup.md](docs/cleanup.md).
 
