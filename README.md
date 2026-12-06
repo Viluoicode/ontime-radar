@@ -494,7 +494,7 @@ SQS FIFO theo vận đơn, DynamoDB single-table, serverless không VPC, deploy 
 ## 7b. Giới hạn đã biết
 
 Ghi rõ để người đọc không hiểu sai số liệu và biết chỗ nào chưa đạt mức production. Hạn chế vận hành khác
-(kẽ hở DynamoDB-trước-S3-sau của event lake, tài khoản chỉ 10 Lambda chạy cùng lúc, Replayer phát theo ngày đặt hàng,
+(kẽ hở DynamoDB-trước-S3-sau của event lake, quota Lambda chạy cùng lúc mặc định 10 – đã nâng lên 1.000 ngày 02/12/2026, Replayer phát theo ngày đặt hàng,
 dữ liệu là bang của Brazil): xem [docs/product.md §8](docs/product.md#8-hạn-chế-đã-biết).
 
 ### Luật trạng thái

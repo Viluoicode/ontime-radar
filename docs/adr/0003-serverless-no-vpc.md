@@ -42,7 +42,8 @@ chặn token sai (401) trước khi Lambda chạy, secret cho webhook.
 **Đánh đổi / giới hạn**
 
 - **Giới hạn đồng thời của tài khoản: 10 Lambda** (quota mặc định). Phép thử 20/11/2026: dồn 80 request → 47 lỗi 503.
-  Đã giảm thiểu bằng throttling + giới hạn Processor 2 luồng; cần xin quota 1.000 khi dùng thật.
+  Đã giảm thiểu bằng throttling + giới hạn Processor 2 luồng. **Cập nhật 02/12/2026: quota đã được nâng lên 1.000**;
+  chưa chạy lại phép thử dồn 80 request sau khi nâng.
 - **Cold start** của .NET khi Lambda khởi động lạnh (lần đầu / sau khi nhàn rỗi) – chưa đo riêng; độ trễ xử lý tối đa
   quan sát trong chaos test 24/11 là 519 ms (gồm cả chờ hàng đợi).
 - **API Gateway HTTP API timeout 30 giây** → truy vấn Athena phải xong trong 29 s (có cache 2 lớp để ít phải chạy lại).

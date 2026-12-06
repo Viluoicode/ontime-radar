@@ -13,8 +13,9 @@ Hãng vận chuyển đẩy trạng thái qua webhook (`POST /carriers/{carrier}
 - hãng chỉ cần biết "đã nhận" – nếu API xử lý nặng (DynamoDB transaction, ghi S3, metric) ngay trong request thì
   hãng chờ lâu và gửi lại nhiều hơn.
 
-Ràng buộc của tài khoản: **chỉ 10 Lambda chạy cùng lúc** (quota mặc định, chưa được nâng) – API, Processor và
-Replayer dùng chung con số này.
+Ràng buộc của tài khoản: **chỉ 10 Lambda chạy cùng lúc** (quota mặc định lúc quyết định) – API, Processor và
+Replayer dùng chung con số này. *Cập nhật 02/12/2026: quota đã được nâng lên 1.000; giữ `MaximumConcurrency: 2`
+vì thứ tự theo đơn và tải hiện tại không cần thêm luồng.*
 
 ## Quyết định
 

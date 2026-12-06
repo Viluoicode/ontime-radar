@@ -17,7 +17,7 @@ Dùng đúng `template.yaml` của hệ thống thật, không sửa. Đặt cù
 | Glue database tên cố định `shipment_sla_lake` | Tạo stack thất bại vì trùng tên |
 | Metric `ShipmentSla / Service = shipment-sla` tên cố định | Webhook thử cộng vào số liệu và cảnh báo của hệ thống thật |
 | Lịch EventBridge Scheduler tên `ReplayerFunctionEvery15Minutes` (SAM đặt, không có tiền tố stack) | Trùng tên với lịch đang chạy thật |
-| Giới hạn 10 Lambda chạy cùng lúc (tính theo vùng) | Tranh chỗ với API thật → 503 |
+| Giới hạn Lambda chạy cùng lúc tính theo vùng (lúc chạy thử sáng 02/12 vẫn là 10; quota ap-southeast-1 được nâng lên 1.000 chiều 02/12) | Tranh chỗ với API thật → 503 |
 
 **Vẫn dùng chung toàn tài khoản** (phải lọc đúng tên `shipment-sla-test`): IAM, tên bucket S3, CloudFront.
 
